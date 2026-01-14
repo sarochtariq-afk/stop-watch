@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock & Stopwatch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1650&q=80') no-repeat center center/cover;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .clock, .stopwatch {
+      margin-bottom: 30px;
+    }
+
+    .time {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      flex: 1;
+      min-width: 80px;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .start { background: #28a745; color: #fff; }
+    .stop  { background: #dc3545; color: #fff; }
+    .reset { background: #007bff; color: #fff; }
+
+    @media (max-width: 480px) {
+      .time {
+        font-size: 2rem;
+      }
+      button {
+        font-size: 0.9rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Digital Clock -->
+    <div class="clock">
+      <div class="time" id="digitalClock">00:00:00</div>
+    </div>
+
+    <!-- Stopwatch -->
+    <div class="stopwatch">
+      <div class="time" id="stopwatchDisplay">00:00:00</div>
+      <div class="buttons">
+        <button class="start" onclick="startStopwatch()">Start</button>
+        <button class="stop" onclick="stopStopwatch()">Stop</button>
+        <button class="reset" onclick="resetStopwatch()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --------- DIGITAL CLOCK ---------
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById('digitalClock').innerText = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --------- STOPWATCH ---------
+    let sec = 0, min = 0, hr = 0, stopwatchTimer = null;
+
+    function updateStopwatchDisplay() {
+      let h = hr.toString().padStart(2, '0');
+      let m = min.toString().padStart(2, '0');
+      let s = sec.toString().padStart(2, '0');
+      document.getElementById('stopwatchDisplay').innerText = `${h}:${m}:${s}`;
+    }
+
+    function startStopwatch() {
+      if (stopwatchTimer) return;
+      stopwatchTimer = setInterval(() => {
+        sec++;
+        if (sec === 60) { sec = 0; min++; }
+        if (min === 60) { min = 0; hr++; }
+        updateStopwatchDisplay();
+      }, 1000);
+    }
+
+    function stopStopwatch() {
+      clearInterval(stopwatchTimer);
+      stopwatchTimer = null;
+    }
+
+    function resetStopwatch() {
+      stopStopwatch();
+      sec = min = hr = 0;
+      updateStopwatchDisplay();
+    }
+  </script>
+
+</body>
+</html>
